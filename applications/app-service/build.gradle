@@ -1,0 +1,13 @@
+dependencies {
+    implementation project(':model')
+    implementation project(':usecase')
+    implementation project(':jpa-repository')
+    implementation project(':rci-client')
+    implementation project(':api-rest')
+
+    implementation 'org.springframework.boot:spring-boot-starter'
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
