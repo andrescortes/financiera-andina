@@ -1,0 +1,1 @@
+{"priority":10,"request":{"method":"GET","urlPathPattern":"/rci/v1/ordenes/[A-Za-z0-9]+"},"response":{"status":200,"headers":{"Content-Type":"application/json"},"jsonBody":{"referencia":"{{request.pathSegments.[3]}}","estado":"ACEPTADA"},"transformers":["response-template"]}}

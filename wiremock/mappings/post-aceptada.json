@@ -1,0 +1,1 @@
+{"priority":10,"request":{"method":"POST","url":"/rci/v1/ordenes"},"response":{"status":200,"headers":{"Content-Type":"application/json"},"jsonBody":{"referencia":"{{jsonPath request.body '$.referencia'}}","estado":"ACEPTADA","codigo_rechazo":null},"transformers":["response-template"]}}

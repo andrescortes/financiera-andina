@@ -1,0 +1,1 @@
+{"priority":1,"request":{"method":"POST","url":"/rci/v1/ordenes","bodyPatterns":[{"matchesJsonPath":"$[?(@.cuenta_destino == '9000000006')]"}]},"response":{"status":200,"fault":"CONNECTION_RESET_BY_PEER","transformers":["response-template"]}}
