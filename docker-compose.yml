@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:16.4-alpine
+    container_name: andina-postgres
+    environment:
+      POSTGRES_DB: ${DB_NAME:-andina}
+      POSTGRES_USER: ${DB_USER:?defina DB_USER en .env}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?defina DB_PASSWORD en .env}
+      TZ: UTC
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      - andina-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Simulador de la RCI. Escenarios por cuenta_destino: ver README.
+  rci-simulador:
+    image: wiremock/wiremock:3.13.1
+    container_name: andina-rci-simulador
+    command: ["--global-response-templating"]
+    ports:
+      - "127.0.0.1:8089:8080"
+    volumes:
+      - ./wiremock:/home/wiremock:ro
+
+volumes:
+  andina-pgdata:
